@@ -2,6 +2,7 @@ from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime
 
+
 class ChapterPageOut(BaseModel):
     id: int
     page_number: int
@@ -9,6 +10,7 @@ class ChapterPageOut(BaseModel):
 
     class Config:
         from_attributes = True
+
 
 class ChapterBaseOut(BaseModel):
     id: int
@@ -19,9 +21,11 @@ class ChapterBaseOut(BaseModel):
     class Config:
         from_attributes = True
 
+
 class ChapterDetailOut(ChapterBaseOut):
     comic_id: int
     pages: list[ChapterPageOut]
+
 
 class ComicBaseOut(BaseModel):
     id: int
@@ -31,9 +35,11 @@ class ComicBaseOut(BaseModel):
     cover_image_url: str
     banner_image_url: str
     updated_at: datetime
+    views: int
 
     class Config:
         from_attributes = True
+
 
 class ComicDetailOut(ComicBaseOut):
     chapters: list[ChapterBaseOut]

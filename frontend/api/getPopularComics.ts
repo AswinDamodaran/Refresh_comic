@@ -1,0 +1,34 @@
+
+import type { Comic } from "@/types/comic";
+
+const BASE_URL = process.env.BASE_URL;
+
+if (!BASE_URL) {
+  throw new Error("Backend URL is not defined");
+}
+
+export default async function getPopularComics(
+  limit = 20
+): Promise<Comic[]> {
+  const baseUrl = BASE_URL.replace(/\/+$/, "");
+
+  const params = new URLSearchParams({
+    sort: "popular",
+    limit: String(limit),
+  });
+
+  const response = await fetch(
+    `${baseUrl}/api/comics?${params.toString()}`,
+    {
+      cache: "no-store",
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch popular comics: ${response.status} ${response.statusText}`
+    );
+  }
+
+  return response.json();
+}

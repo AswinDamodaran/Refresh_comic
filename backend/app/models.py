@@ -27,6 +27,7 @@ class Comic(Base):
     title = Column(String, nullable=False, unique=True)
     description = Column(Text, default="...")
     genre = Column(String)
+    views = Column(Integer, default=0, index=True)
     cover_image_url = Column(String, nullable=False)
     banner_image_url = Column(String, nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -50,7 +51,8 @@ class Chapter(Base):
     pages = relationship(
         "ChapterPage", back_populates="chapter", cascade="all, delete-orphan"
     )
-    
+
+
 class ChapterPage(Base):
     __tablename__ = "chapter_pages"
     id = Column(Integer, primary_key=True, index=True)
@@ -59,4 +61,3 @@ class ChapterPage(Base):
     image_url = Column(String, nullable=False)
 
     chapter = relationship("Chapter", back_populates="pages")
-    

@@ -5,6 +5,7 @@ export interface Comic {
   genre: string | null;
   cover_image_url: string;
   banner_image_url: string;
+  views: number;
   created_at: string;
   updated_at: string;
 }
