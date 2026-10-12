@@ -1,16 +1,19 @@
-
 import type { Comic } from "@/types/comic";
 
-const BASE_URL = process.env.BASE_URL;
+function getBaseUrl(): string {
+  const url = process.env.BASE_URL;
 
-if (!BASE_URL) {
-  throw new Error("Backend URL is not defined");
+  if (!url) {
+    throw new Error("Backend URL is not defined");
+  }
+
+  return url.replace(/\/+$/, "");
 }
 
 export default async function getPopularComics(
   limit = 20
 ): Promise<Comic[]> {
-  const baseUrl = BASE_URL.replace(/\/+$/, "");
+  const baseUrl = getBaseUrl();
 
   const params = new URLSearchParams({
     sort: "popular",

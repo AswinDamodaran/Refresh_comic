@@ -1,9 +1,13 @@
 import type { Comic } from "@/types/comic";
 
-const url = process.env.BASE_URL;
+function getBaseUrl(): string {
+  const url = process.env.BASE_URL;
 
-if (!url) {
-  throw new Error("Backend url is not defined");
+  if (!url) {
+    throw new Error("Backend URL is not defined");
+  }
+
+  return url.replace(/\/+$/, "");
 }
 
 export interface GetComicsOptions {
@@ -16,10 +20,10 @@ export default async function getComics(
   options: GetComicsOptions = {}
 ): Promise<Comic[]> {
   const { sort = "latest", genre, limit = 20 } = options;
-  const baseUrl = url.replace(/\/+$/, "");
+  const baseUrl = getBaseUrl();
 
-  // Build clean search query parameters
   const params = new URLSearchParams();
+
   if (sort) params.set("sort", sort);
   if (limit) params.set("limit", limit.toString());
   if (genre) params.set("genre", genre);
@@ -31,7 +35,9 @@ export default async function getComics(
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch comics: ${response.status} ${response.statusText}`);
+    throw new Error(
+      `Failed to fetch comics: ${response.status} ${response.statusText}`
+    );
   }
 
   return response.json();
