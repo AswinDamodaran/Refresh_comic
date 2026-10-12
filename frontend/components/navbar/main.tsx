@@ -30,14 +30,14 @@ export default function Navbar() {
             <main className='flex items-center gap-7  px-6 pb-2 rounded-b-4xl shadow-lg shadow-primary/30'>
                 <section className='flex items-center gap-5 '>
                     <NavLink className='pt-5' href={""} >BookMarks</NavLink>
-                    <NavLink className='pt-3' href={""} >Home</NavLink>
+                    <NavLink className='pt-3' href={""} >Latest</NavLink>
                 </section>
                 <a href='/' className=' rounded-full shadow-md transition-all duration-300 hover:scale-110 cursor-pointer'>
                     <Logo />
                 </a>
                 <section className='flex items-center gap-5 '>
-                    <NavLink className='pt-3' href={""} >profile</NavLink>
-                    <NavLink className='pt-5' href={""} >Popular</NavLink>
+                    <NavLink className='pt-3' href={""} >Popular</NavLink>
+                    <NavLink className='pt-5' href={""} >Profile</NavLink>
                 </section>
             </main>
         </nav>

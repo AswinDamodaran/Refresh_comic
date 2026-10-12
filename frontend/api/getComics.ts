@@ -1,16 +1,37 @@
-import  type {Comic} from "@/types/comic"
+import type { Comic } from "@/types/comic";
 
-const url=process.env.BASE_URL
+const url = process.env.BASE_URL;
 
-if(!url){
-    throw new Error("Backend url is not defined")
+if (!url) {
+  throw new Error("Backend url is not defined");
 }
 
-export default async function getComics(): Promise<Comic[]>{
-    const baseUrl = url.replace(/\/+$/, "");
-    const response=await fetch(`${baseUrl}/api/comics`)
-     if (!response.ok) {
-    throw new Error(`Failed to fetch comics: ${response.status}`);
+export interface GetComicsOptions {
+  sort?: "latest" | "popular";
+  genre?: string;
+  limit?: number;
+}
+
+export default async function getComics(
+  options: GetComicsOptions = {}
+): Promise<Comic[]> {
+  const { sort = "latest", genre, limit = 20 } = options;
+  const baseUrl = url.replace(/\/+$/, "");
+
+  // Build clean search query parameters
+  const params = new URLSearchParams();
+  if (sort) params.set("sort", sort);
+  if (limit) params.set("limit", limit.toString());
+  if (genre) params.set("genre", genre);
+
+  const endpoint = `${baseUrl}/api/comics?${params.toString()}`;
+
+  const response = await fetch(endpoint, {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch comics: ${response.status} ${response.statusText}`);
   }
 
   return response.json();
