@@ -17,7 +17,7 @@ export interface GetComicsOptions {
 }
 
 export default async function getComics(
-  options: GetComicsOptions = {}
+  options: GetComicsOptions = {},
 ): Promise<Comic[]> {
   const { sort = "latest", genre, limit = 20 } = options;
   const baseUrl = getBaseUrl();
@@ -36,9 +36,8 @@ export default async function getComics(
 
   if (!response.ok) {
     throw new Error(
-      `Failed to fetch comics: ${response.status} ${response.statusText}`
+      `Failed to fetch comics: ${response.status} ${response.statusText}`,
     );
   }
-
   return response.json();
 }

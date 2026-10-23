@@ -3,11 +3,13 @@ from app import models, schemas
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from app.database import ensure_schema, get_db
+from app.routers.auth import router as auth_router
 from typing import Optional
 
 ensure_schema()
 
 app = FastAPI(title="Comic Reader")
+app.include_router(auth_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -27,17 +29,13 @@ def get_comics(
     db: Session = Depends(get_db),
 ):
     query = db.query(models.Comic)
-
-
     if genre:
         query = query.filter(models.Comic.genre.ilike(f"%{genre}%"))
-
-
     if sort == "popular":
         query = query.order_by(models.Comic.views.desc())
     else:
         query = query.order_by(models.Comic.updated_at.desc())
-
+        
     return query.limit(limit).all()
 
 

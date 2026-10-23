@@ -4,7 +4,7 @@ import React from 'react'
 export default function logo() {
     return (
         <div>
-            <Image src={"/logo.svg"} width={50} height={50} alt='logo' />
+            <Image src={"/logo.svg"} width={40} height={40} alt='logo' />
         </div>
     )
 }

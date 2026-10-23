@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import React from 'react'
 import Logo from "../Logo"
+import NavbarRightSide from './NavbarRightSide';
+
 
 const NavLink = ({
     href,
@@ -26,20 +28,21 @@ export default function Navbar() {
 
 
     return (
-        <nav className='flex justify-center px-5 py-2'>
-            <main className='flex items-center gap-7  px-6 pb-2 rounded-b-4xl shadow-lg shadow-primary/30'>
-                <section className='flex items-center gap-5 '>
-                    <NavLink className='pt-5' href={""} >BookMarks</NavLink>
-                    <NavLink className='pt-3' href={""} >Latest</NavLink>
-                </section>
+        <nav className='flex justify-between items-center px-5 py-2'>
+            <main className='flex items-center gap-7  px-6 pb-2 rounded-b-4xl shadow-lg'>
                 <a href='/' className=' rounded-full shadow-md transition-all duration-300 hover:scale-110 cursor-pointer'>
                     <Logo />
                 </a>
                 <section className='flex items-center gap-5 '>
-                    <NavLink className='pt-3' href={""} >Popular</NavLink>
-                    <NavLink className='pt-5' href={""} >Profile</NavLink>
+                    <NavLink href={""} >BookMarks</NavLink>
+                    <NavLink href={""} >Latest</NavLink>
+                    <NavLink href={""} >Popular</NavLink>
+                    <NavLink href={""} >Profile</NavLink>
                 </section>
             </main>
+            {/* right section */}
+            <NavbarRightSide/>
+            
         </nav>
     )
 }

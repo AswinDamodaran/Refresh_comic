@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from typing import Optional
 from datetime import datetime
 
@@ -43,3 +43,25 @@ class ComicBaseOut(BaseModel):
 
 class ComicDetailOut(ComicBaseOut):
     chapters: list[ChapterBaseOut]
+
+
+# users
+
+
+class UserRegister(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class UserOut(BaseModel):
+    id: int
+    email: EmailStr
+    is_admin: bool
+
+    class config:
+        from_attributes = True
