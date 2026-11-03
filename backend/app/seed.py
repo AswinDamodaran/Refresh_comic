@@ -19,51 +19,7 @@ db = SessionLocal()
 
 def seed_database():
 
-    print("Clearing old data...")
-
-    # Clear existing comic data to avoid duplicate key conflicts
-
-    db.query(models.ChapterPage).delete()
-
-    db.query(models.Chapter).delete()
-
-    db.query(models.Comic).delete()
-
-    db.query(models.User).delete()
-
-    db.commit()
-
-
-
-    print("Creating users...")
-
-    # 1. Seed Admin & Standard User
-
-    admin = models.User(
-
-        email="admin@comicverse.com",
-
-        hashed_password="mockhashedpassword123",  # Replace with bcrypt hash later
-
-        is_admin=True
-
-    )
-
-    user = models.User(
-
-        email="reader@comicverse.com",
-
-        hashed_password="mockhashedpassword123",
-
-        is_admin=False
-
-    )
-
-    db.add_all([admin, user])
-
-    db.commit()
-
-
+    # Existing user and comic records are never deleted by this seed.
 
     # High-res vertical panel placeholders
 
@@ -494,6 +450,11 @@ def seed_database():
     print("Seeding comics and chapters...")
 
     for item in comics_data:
+
+        # Safe to rerun: skip comics already present in the database.
+        if db.query(models.Comic).filter_by(title=item["title"]).first():
+            print(f"Skipping existing comic: {item['title']}")
+            continue
 
         timestamp = datetime.utcnow() - timedelta(days=item["days_ago"])
 
