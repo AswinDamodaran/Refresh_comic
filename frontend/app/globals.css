@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 /* =========================================================
@@ -5,7 +6,9 @@
    ========================================================= */
 
 :root {
-  /* Base - Warm White/Gray */
+  color-scheme: light;
+
+  /* Base */
   --background: #fcfaf9;
   --foreground: #1c1917;
 
@@ -16,13 +19,13 @@
   --popover: #ffffff;
   --popover-foreground: #1c1917;
 
-  /* Brand - Manga Orange */
+  /* Brand — consistent across themes */
   --primary: #e85e09;
   --primary-foreground: #ffffff;
 
-  /* Secondary - Manga Crimson Red */
-  --secondary: #ffece6;
-  --secondary-foreground: #b81d32;
+  /* Secondary */
+  --secondary: #fff0e6;
+  --secondary-foreground: #9a3412;
 
   /* Muted */
   --muted: #f5f5f4;
@@ -34,9 +37,9 @@
   --ring: #e85e09;
 
   /* States */
-  --success: #22c55e;
-  --warning: #f59e0b;
-  --destructive: #b81d32;
+  --success: #15803d;
+  --warning: #b45309;
+  --destructive: #b91c1c;
 }
 
 /* =========================================================
@@ -44,7 +47,9 @@
    ========================================================= */
 
 .dark {
-  /* Base - Logo Background Colors */
+  color-scheme: dark;
+
+  /* Base */
   --background: #121418;
   --foreground: #f8fafc;
 
@@ -55,27 +60,27 @@
   --popover: #181b20;
   --popover-foreground: #f8fafc;
 
-  /* Brand - Vibrant Manga Orange */
-  --primary: #ff9620;
-  --primary-foreground: #121418;
+  /* Brand — same orange */
+  --primary: #e85e09;
+  --primary-foreground: #ffffff;
 
-  /* Secondary - Manga Crimson Red */
-  --secondary: #e85d75;
-  --secondary-foreground: #311c21;
+  /* Secondary */
+  --secondary: #33231c;
+  --secondary-foreground: #ffb27d;
 
-  /* Muted - Logo Inner Frame Colors */
+  /* Muted */
   --muted: #23272e;
-  --muted-foreground: #9ba3af;
+  --muted-foreground: #a1a1aa;
 
-  /* UI - Logo Stroke Color */
+  /* UI */
   --border: #383e4a;
   --input: #383e4a;
   --ring: #ff9620;
 
   /* States */
-  --success: #34d399;
+  --success: #4ade80;
   --warning: #fbbf24;
-  --destructive: #ef4444;
+  --destructive: #f87171;
 }
 
 /* =========================================================

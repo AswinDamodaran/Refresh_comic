@@ -16,7 +16,7 @@ const NavLink = ({
     return (
         <Link
             href={href}
-            className={`pt-3 text-sm font-medium hover:opacity-110 transition-all duration-300 hover:scale-110 ${className}`}
+            className={`pt-3 text-sm font-medium hover:opacity-110 transition-all duration-300 hover:scale-110 hover:text-primary ${className}`}
         >
             {children}
         </Link>
