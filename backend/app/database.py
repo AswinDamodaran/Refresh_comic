@@ -1,11 +1,14 @@
 import os
+from pathlib import Path
 
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import declarative_base, sessionmaker
 from dotenv import load_dotenv
 
 
-load_dotenv()
+# Load the backend configuration explicitly. A stale app/.env can otherwise
+# shadow backend/.env when this module is imported from a script.
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./comic_reader.db")
 
 engine_options = {"connect_args": {"check_same_thread": False}} if DATABASE_URL.startswith("sqlite") else {}
