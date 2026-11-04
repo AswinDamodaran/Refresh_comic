@@ -1,12 +1,8 @@
 import { User } from "@/types/auth";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+import { apiPath } from "./apiUrl";
 
 export async function getCurrentUser(): Promise<User | null> {
-  if (!API_URL) {
-    throw new Error("base url is not configured");
-  }
-  const response = await fetch(`${API_URL}api/auth/me`, {
+  const response = await fetch(apiPath("auth/me"), {
     method: "GET",
     credentials: "include",
     cache: "no-store",
