@@ -29,7 +29,7 @@ export default function Navbar() {
 
     return (
         <nav className='flex justify-between items-center px-5 py-2'>
-            <main className='flex items-center gap-7  px-6 pb-2 rounded-b-4xl shadow-lg'>
+            <main className='flex items-center gap-7  px-6 pb-2'>
                 <a href='/' className=' rounded-full shadow-md transition-all duration-300 hover:scale-110 cursor-pointer'>
                     <Logo />
                 </a>
