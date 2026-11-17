@@ -1,17 +1,26 @@
-version: '3.8'
-
 services:
-  db:
-    image: postgres:16-alpine
-    restart: always
-    environment:
-      POSTGRES_USER: comic_admin
-      POSTGRES_PASSWORD: secretpassword123
-      POSTGRES_DB: comic_db
+  backend:
+    build:
+      context: ./backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     ports:
-      - "5432:5432"
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:///./comic_reader.db
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./backend:/app
 
-volumes:
-  postgres_data:
+  frontend:
+    build:
+      context: ./frontend
+    command: npm run dev -- --hostname 0.0.0.0
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - backend

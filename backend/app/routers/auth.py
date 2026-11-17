@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from app import models, schemas
 from app.database import get_db
 from app.security import hash_psw, create_access_token, verify_psw
-from app.deps import get_current_user
+from app.deps import get_current_user, get_optional_current_user
 
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
@@ -61,4 +61,9 @@ def logout(response: Response):
 
 @router.get("/me", response_model=schemas.UserOut)
 def get_me(current_user: models.User = Depends(get_current_user)):
+    return current_user
+
+
+@router.get("/session", response_model=schemas.UserOut | None)
+def get_session(current_user: models.User | None = Depends(get_optional_current_user)):
     return current_user

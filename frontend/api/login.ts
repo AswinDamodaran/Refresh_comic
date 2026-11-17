@@ -1,5 +1,6 @@
 import type { LoginCredentials, LoginResponse } from "@/types/auth";
 import { apiPath } from "./apiUrl";
+import toast from "react-hot-toast";
 
 export default async function login(
   credentials: LoginCredentials,
@@ -15,7 +16,10 @@ export default async function login(
   const data = await response.json();
 
   if (!response.ok) {
-    throw new Error(data.details || "Invalid email or password");
+    const errorMessage = data?.details || "Invalid email or password";
+    toast.error(errorMessage);
+    throw new Error(errorMessage);
   }
+  toast.success("Login Successful ");
   return data;
 }

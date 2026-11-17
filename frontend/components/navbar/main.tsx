@@ -34,15 +34,14 @@ export default function Navbar() {
                     <Logo />
                 </a>
                 <section className='flex items-center gap-5 '>
+                    <NavLink href={"/all"} >All comics</NavLink>
                     <NavLink href={""} >BookMarks</NavLink>
-                    <NavLink href={""} >Latest</NavLink>
-                    <NavLink href={""} >Popular</NavLink>
-                    <NavLink href={""} >Profile</NavLink>
+                    <NavLink href={""} >About us</NavLink>
                 </section>
             </main>
             {/* right section */}
-            <NavbarRightSide/>
-            
+            <NavbarRightSide />
+
         </nav>
     )
 }

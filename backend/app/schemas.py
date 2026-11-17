@@ -41,6 +41,13 @@ class ComicBaseOut(BaseModel):
         from_attributes = True
 
 
+class ComicPageOut(BaseModel):
+    items: list[ComicBaseOut]
+    total: int
+    page: int
+    limit: int
+
+
 class ComicDetailOut(ComicBaseOut):
     chapters: list[ChapterBaseOut]
 

@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 import { apiPath } from "./apiUrl";
 
 export default async function logoutUser(): Promise<void> {
@@ -8,4 +9,5 @@ export default async function logoutUser(): Promise<void> {
   if (!response.ok) {
     throw new Error("Failed to logout");
   }
+  toast.success("Logout successful");
 }

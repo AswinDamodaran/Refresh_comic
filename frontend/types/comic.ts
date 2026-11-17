@@ -9,3 +9,10 @@ export interface Comic {
   created_at: string;
   updated_at: string;
 }
+
+export interface ComicPage {
+  items: Comic[];
+  total: number;
+  page: number;
+  limit: number;
+}

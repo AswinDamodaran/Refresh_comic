@@ -33,5 +33,13 @@ export default async function getPopularComics(
     );
   }
 
-  return response.json();
+  const result: unknown = await response.json();
+  if (Array.isArray(result)) return result as Comic[];
+  if (
+    typeof result === "object" && result !== null &&
+    "items" in result && Array.isArray(result.items)
+  ) {
+    return result.items as Comic[];
+  }
+  throw new Error("The comics API returned an unsupported response format.");
 }

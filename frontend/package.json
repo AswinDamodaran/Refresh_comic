@@ -11,6 +11,7 @@
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
     "@smastrom/react-rating": "^1.5.0",
+    "@theme-toggles/react": "^5.0.5",
     "clsx": "^2.1.1",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-fade": "^8.6.0",
@@ -21,6 +22,8 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-hook-form": "^7.91.0",
+    "react-hot-toast": "^2.6.1",
+    "react-loading-skeleton": "^3.5.0",
     "tailwind-merge": "^3.7.0",
     "zod": "^3.25.76"
   },

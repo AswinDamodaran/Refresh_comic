@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Outer drop shadow -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- Base Circle & Rim Border -->
+  <g filter="url(#shadow)">
+    <!-- Outer Rim -->
+    <circle cx="256" cy="256" r="236" fill="#1e222a" />
+    
+    <!-- Thin Inner Border -->
+    <circle cx="256" cy="256" r="222" fill="none" stroke="#2a303c" stroke-width="3" />
+    
+    <!-- Main Background -->
+    <circle cx="256" cy="256" r="220" fill="#181b20" />
+  </g>
+
+  <!-- ==================== HEAD / CARD ==================== -->
+  <g>
+    <!-- Rounded Outer Card -->
+    <rect x="196" y="92" width="120" height="154" rx="24" ry="24" fill="none" stroke="#e85e09" stroke-width="14" stroke-linejoin="round" />
+    
+    <!-- Central Dot / Core -->
+    <circle cx="256" cy="169" r="22" fill="#e85e09" />
+  </g>
+
+  <!-- ==================== BODY / SHOULDERS ==================== -->
+  <!-- 
+    Contoured torso path matching the rounded trapezoid profile
+  -->
+  <path d="M 172 284
+       C 224 266, 288 266, 340 284
+       C 354 289, 362 299, 359 314
+       L 348 376
+       C 346 388, 336 397, 323 399
+       C 280 407, 232 407, 189 399
+       C 176 397, 166 388, 164 376
+       L 153 314
+       C 150 299, 158 289, 172 284 Z" fill="none" stroke="#a81b2a" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

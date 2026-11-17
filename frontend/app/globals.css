@@ -1,5 +1,5 @@
-
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* =========================================================
    LIGHT THEME
@@ -49,33 +49,33 @@
 .dark {
   color-scheme: dark;
 
-  /* Base */
-  --background: #121418;
-  --foreground: #f8fafc;
+  /* Lift the page surface so dark cards and their shadows remain visible. */
+  --background: #24211f;
+  --foreground: #fbfbfb;
 
-  /* Surfaces */
-  --card: #181b20;
-  --card-foreground: #f8fafc;
+  /* Surfaces: Charcoal black infused with ~6% warm primary hue (hue ~24°) */
+  --card: #181513;
+  --card-foreground: #fbfbfb;
 
-  --popover: #181b20;
-  --popover-foreground: #f8fafc;
+  --popover: #1c1815;
+  --popover-foreground: #fbfbfb;
 
-  /* Brand — same orange */
+  /* Brand */
   --primary: #e85e09;
   --primary-foreground: #ffffff;
 
   /* Secondary */
-  --secondary: #33231c;
+  --secondary: #2c1b12;
   --secondary-foreground: #ffb27d;
 
-  /* Muted */
-  --muted: #23272e;
-  --muted-foreground: #a1a1aa;
+  /* Muted: warm dark stone */
+  --muted: #231e1a;
+  --muted-foreground: #a8a29e;
 
-  /* UI */
-  --border: #383e4a;
-  --input: #383e4a;
-  --ring: #ff9620;
+  /* UI: subtle warm charcoal border to frame the card */
+  --border: #2c2520;
+  --input: #2c2520;
+  --ring: #e85e09;
 
   /* States */
   --success: #4ade80;

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import LoginForm from "./LoginForm";
+import Link from "next/link";
 
 export default function LoginPage() {
   return (
@@ -31,21 +32,12 @@ export default function LoginPage() {
 
         {/* Right Section */}
         <section className="flex flex-1 md:basis-2/5 flex-col justify-center items-center px-6 py-12 md:px-8">
-          <div className="md:hidden mb-8 flex flex-col items-center">
-            <Image
-              src="/logo.svg"
-              width={64}
-              height={64}
-              alt="Logo"
-              className="mb-2"
-            />
-          </div>
           <div className="w-full max-w-sm">
             <h1 className="text-center mb-10 font-bold text-2xl cursor-default">Sign in</h1>
             <LoginForm />
             <div className="mt-10 flex flex-col gap-2">
               <p> Don't have an account? </p>
-              <button className=' border border-primary hover:bg-primary flex items-center justify-center w-full rounded-lg px-3 py-2.5 font-semibold text-md transition-all duration-300'>Register here</button>
+              <Link href={'/register'} className=' border border-primary hover:bg-primary flex items-center justify-center w-full rounded-lg px-3 py-2.5 font-semibold text-md transition-all duration-300'>Register here</Link>
             </div>
           </div>
         </section>

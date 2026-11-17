@@ -16,28 +16,42 @@ app.add_middleware(
     allow_origins=["http://localhost:3000"],
     allow_headers=["*"],
     allow_methods=["*"],
-    allow_credentials=True
+    allow_credentials=True,
 )
 
 
-@app.get("/api/comics", response_model=list[schemas.ComicBaseOut])
+@app.get("/api/comics/all", response_model=list[schemas.ComicBaseOut])
+def get_all_comics(db: Session = Depends(get_db)):
+    """Return every comic, ordered from most recently updated to oldest."""
+    return (
+        db.query(models.Comic)
+        .order_by(models.Comic.updated_at.desc(), models.Comic.id.desc())
+        .all()
+    )
+
+
+@app.get("/api/comics", response_model=schemas.ComicPageOut)
 def get_comics(
     sort: Optional[str] = Query(
         "latest", description="Sorting criteria: 'latest' or 'popular'"
     ),
+    page: int = Query(1, ge=1),
     genre: Optional[str] = Query(None, description="Filter by genre"),
-    limit: Optional[int] = Query(20, ge=1, le=100, description="Max items to return"),
+    limit: int = Query(18, ge=1, le=100, description="Max items to return"),
     db: Session = Depends(get_db),
 ):
     query = db.query(models.Comic)
     if genre:
         query = query.filter(models.Comic.genre.ilike(f"%{genre}%"))
     if sort == "popular":
-        query = query.order_by(models.Comic.views.desc())
+        query = query.order_by(models.Comic.views.desc(), models.Comic.id.desc())
     else:
-        query = query.order_by(models.Comic.updated_at.desc())
-        
-    return query.limit(limit).all()
+        query = query.order_by(models.Comic.updated_at.desc(), models.Comic.id.desc())
+
+    total = query.count()
+    items = query.offset((page - 1) * limit).limit(limit).all()
+
+    return {"items": items, "total": total, "page": page, "limit": limit}
 
 
 @app.get("/api/comics/{comic_id}", response_model=schemas.ComicDetailOut)

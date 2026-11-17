@@ -10,10 +10,7 @@ export function ThemeProvider({
   ...props
 }: ThemeProviderProps) {
   return (
-    <NextThemesProvider
-      {...props}
-      scriptProps={{ type: "application/json" }}
-    >
+    <NextThemesProvider {...props}>
       {children}
     </NextThemesProvider>
   );

@@ -19,7 +19,7 @@ interface CardProps {
 
 export default function Card({ comic }: CardProps) {
     return (
-        <div className='overflow-hidden rounded-xl shadow-primary-2xl  w-full p-2'>
+        <div className='overflow-hidden rounded-xl w-full p-5 bg-card shadow-xl shadow-black/10 dark:shadow-2xl dark:shadow-black/50 dark:ring-1 dark:ring-white/5'>
             <section className='aspect-3/4 relative  '>
                 <Image className='object-cover rounded-xl' src={comic.cover_image_url} fill alt='cover image' />
             </section>
