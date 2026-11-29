@@ -12,3 +12,7 @@ export interface ChapterPage {
   page_number: number;
   image_url: string;
 }
+
+export interface ChapterDetail extends Chapter {
+  pages: ChapterPage[];
+}

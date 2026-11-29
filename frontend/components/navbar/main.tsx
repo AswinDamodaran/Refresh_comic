@@ -28,17 +28,16 @@ export default function Navbar() {
 
 
     return (
-        <nav className='flex justify-between items-center px-5 py-2'>
-            <main className='flex items-center gap-7  px-6 pb-2'>
-                <a href='/' className=' rounded-full shadow-md transition-all duration-300 hover:scale-110 cursor-pointer'>
+        <nav className='sticky top-0 z-40 flex items-center justify-between border-b border-border/70 bg-background/90 px-4 py-3 backdrop-blur-xl sm:px-7'>
+            <div className='flex items-center gap-4 sm:gap-8'>
+                <Link href='/' aria-label="Panel home" className='flex items-center gap-2 text-xl font-black tracking-tight text-foreground'>
                     <Logo />
-                </a>
-                <section className='flex items-center gap-5 '>
-                    <NavLink href={"/all"} >All comics</NavLink>
-                    <NavLink href={""} >BookMarks</NavLink>
-                    <NavLink href={""} >About us</NavLink>
+                    <span className="hidden sm:inline">panel<span className="text-primary">.</span></span>
+                </Link>
+                <section className='flex items-center gap-5'>
+                    <NavLink href="/all">Discover</NavLink>
                 </section>
-            </main>
+            </div>
             {/* right section */}
             <NavbarRightSide />
 

@@ -1,7 +1,7 @@
 import type { Comic } from "@/types/comic";
 
 function getBaseUrl(): string {
-  const url = process.env.BASE_URL;
+  const url = process.env.BASE_URL || process.env.NEXT_PUBLIC_API_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "") || (process.env.NODE_ENV === "development" ? "http://localhost:8000" : "");
 
   if (!url) {
     throw new Error("Backend URL is not defined");
@@ -13,11 +13,12 @@ function getBaseUrl(): string {
 export default async function getPopularComics(
   limit = 20
 ): Promise<Comic[]> {
+  const safeLimit = Number.isFinite(limit) ? Math.min(100, Math.max(1, Math.floor(limit))) : 20;
   const baseUrl = getBaseUrl();
 
   const params = new URLSearchParams({
     sort: "popular",
-    limit: String(limit),
+    limit: String(safeLimit),
   });
 
   const response = await fetch(

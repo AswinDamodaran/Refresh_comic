@@ -36,7 +36,7 @@ export default function LoginPage() {
             <h1 className="text-center mb-10 font-bold text-2xl cursor-default">Sign in</h1>
             <LoginForm />
             <div className="mt-10 flex flex-col gap-2">
-              <p> Don't have an account? </p>
+              <p>Don&apos;t have an account?</p>
               <Link href={'/register'} className=' border border-primary hover:bg-primary flex items-center justify-center w-full rounded-lg px-3 py-2.5 font-semibold text-md transition-all duration-300'>Register here</Link>
             </div>
           </div>

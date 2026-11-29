@@ -10,7 +10,7 @@ const buttonClass = 'inline-flex h-9 min-w-9 items-center justify-center rounded
 const disabledClass = 'pointer-events-none opacity-40'
 
 export default function Pagination({ currentPage, hasNextPage, path = '/' }: PaginationProps) {
-    const pageHref = (page: number) => `${path}?page=${page}`
+    const pageHref = (page: number) => `${path}${path.includes("?") ? "&" : "?"}page=${page}`
     return (
         <nav aria-label="Pagination" className="flex items-center gap-2">
             {currentPage > 1 ? (

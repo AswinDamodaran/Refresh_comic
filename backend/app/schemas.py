@@ -36,6 +36,9 @@ class ComicBaseOut(BaseModel):
     banner_image_url: str
     updated_at: datetime
     views: int
+    rating_average: float
+    rating_count: int
+    rating_is_sample: bool
 
     class Config:
         from_attributes = True
@@ -50,6 +53,17 @@ class ComicPageOut(BaseModel):
 
 class ComicDetailOut(ComicBaseOut):
     chapters: list[ChapterBaseOut]
+
+
+class ComicRatingIn(BaseModel):
+    value: int
+
+
+class ComicRatingOut(BaseModel):
+    value: int
+    rating_average: float
+    rating_count: int
+    rating_is_sample: bool
 
 
 # users

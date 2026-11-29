@@ -28,6 +28,12 @@ export default function HeroCarousel({ comics }: HeroCarouselProps) {
     const scrollPrev = () => emblaApi?.scrollPrev();
     const scrollNext = () => emblaApi?.scrollNext();
 
+    if (comics.length === 0) return (
+        <section className="mx-auto flex min-h-72 max-w-screen-2xl items-center bg-gradient-to-br from-orange-950 via-stone-900 to-stone-950 px-6 py-16 text-white md:min-h-[28rem] md:px-16">
+            <div><p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-orange-300">Panel · Comics for every kind of reader</p><h1 className="max-w-2xl text-4xl font-bold tracking-tight md:text-6xl">Find a story that stays with you.</h1><p className="mt-4 max-w-lg text-white/70">Explore a growing library of worlds, heroes, and unforgettable turns.</p><Link href="/all" className="mt-7 inline-flex rounded-xl bg-primary px-5 py-3 font-semibold text-white transition hover:bg-primary/90">Explore comics</Link></div>
+        </section>
+    );
+
     return (
         <section className="w-full overflow-hidden">
             <div ref={emblaRef} className="overflow-hidden">

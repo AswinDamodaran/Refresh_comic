@@ -8,6 +8,7 @@ from sqlalchemy import (
     Float,
     DateTime,
     ForeignKey,
+    UniqueConstraint,
 )
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
@@ -37,6 +38,30 @@ class Comic(Base):
     chapters = relationship(
         "Chapter", back_populates="comic", cascade="all, delete-orphan"
     )
+    ratings = relationship("ComicRating", back_populates="comic", cascade="all, delete-orphan")
+
+
+class ComicRating(Base):
+    __tablename__ = "comic_ratings"
+    __table_args__ = (UniqueConstraint("comic_id", "user_id", name="uq_comic_rating_user"),)
+
+    id = Column(Integer, primary_key=True, index=True)
+    comic_id = Column(Integer, ForeignKey("comics.id", ondelete="CASCADE"), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("user.id", ondelete="CASCADE"), nullable=False, index=True)
+    value = Column(Integer, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
+
+    comic = relationship("Comic", back_populates="ratings")
+
+
+class ComicRatingSample(Base):
+    __tablename__ = "comic_rating_samples"
+
+    id = Column(Integer, primary_key=True, index=True)
+    comic_id = Column(Integer, ForeignKey("comics.id", ondelete="CASCADE"), nullable=False, unique=True, index=True)
+    average = Column(Float, nullable=False)
+    count = Column(Integer, nullable=False)
 
 
 class Chapter(Base):

@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; }
+::selection { background: color-mix(in srgb, var(--primary) 28%, transparent); }
+a, button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+
 /* =========================================================
    LIGHT THEME
    ========================================================= */
@@ -9,7 +16,7 @@
   color-scheme: light;
 
   /* Base */
-  --background: #fcfaf9;
+  --background: #faf9f7;
   --foreground: #1c1917;
 
   /* Surfaces */
@@ -20,7 +27,7 @@
   --popover-foreground: #1c1917;
 
   /* Brand — consistent across themes */
-  --primary: #e85e09;
+  --primary: #d84d0b;
   --primary-foreground: #ffffff;
 
   /* Secondary */
@@ -83,9 +90,19 @@
   --destructive: #f87171;
 }
 
-/* =========================================================
-   TAILWIND TOKENS
-   ========================================================= */
+.dark body { background-image: radial-gradient(ellipse at 50% -30%, rgb(216 77 11 / 9%), transparent 55%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+.dark body { background-image: radial-gradient(ellipse at 50% -30%, rgb(216 77 11 / 9%), transparent 55%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
 
 @theme inline {
   --color-background: var(--background);

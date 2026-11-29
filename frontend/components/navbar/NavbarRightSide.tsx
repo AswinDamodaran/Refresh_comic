@@ -1,40 +1,17 @@
 "use client"
-import { Children, ComponentType, ReactNode, useState, useRef } from 'react';
-import { Search, X, LogIn, User, LogOut, ChevronRight, LucideProps, CircleUser, Settings, BookBookmark, RotateCcwClock } from 'lucide-react'
+import { useState, useRef } from 'react';
+import { Search, X, LogIn, LogOut } from 'lucide-react'
 import Link from 'next/link';
 import useClickOutside from '@/hooks/useClickOutside';
 import { useAuth } from '@/context/AuthContext';
-import logoutUser from '@/api/logoutUser';
 import Image from 'next/image';
 import ThemeToggle from '../ThemeToggle';
-
-type LinkProps = {
-    href: string,
-    children: ReactNode,
-    icon: ComponentType<LucideProps>,
-}
-
-const NavLink = ({ href, children, icon: Icon }: LinkProps) => {
-    return (
-        <Link href={href} className={`px-4 py-1 flex justify-between items-center  hover:text-primary hover:bg-primary/5 transition-all duration-300 rounded-sm text-sm font-semibold`} >
-            <div className='flex items-center gap-4'>
-                <Icon size={21} className='text-foreground' />
-                {children}
-            </div>
-            <ChevronRight size={16} />
-        </Link>
-    )
-}
-
-
-
-
 
 export default function NavbarRightSide() {
 
     const [searchIsopen, setSearchIsopen] = useState(false)
     const [profileIsopen, setProfileIsopen] = useState(false)
-
+ 
     const { user, isLoading, logout } = useAuth()
 
     const profileRef = useRef<HTMLDivElement>(null)
@@ -57,11 +34,12 @@ export default function NavbarRightSide() {
     }
 
     return (
-        <div className='flex items-center gap-5 '>
-            <div ref={searchRef} className="flex gap-2 transition-all duration-300">
-                <div className={`overflow-hidden transition-all duration-500 bg-white/50 rounded-sm px-2 ${searchIsopen ? "w-48 opacity-90" : "w-0 opacity-0"} `}>
-                    <input type="text" placeholder='search comics here' aria-label='search comics' tabIndex={searchIsopen ? 0 : -1} className='focus:outline-none py-1' />
-                </div>
+        <div className='flex items-center gap-3 sm:gap-5'>
+            <div ref={searchRef} className="flex items-center gap-2">
+                <form action="/all" className={`flex overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 ${searchIsopen ? "w-40 px-3 opacity-100 sm:w-56" : "w-0 border-transparent px-0 opacity-0"}`}>
+                    <input name="q" type="search" placeholder='Search comics' aria-label='Search comics' tabIndex={searchIsopen ? 0 : -1} className='w-full bg-transparent py-2 text-sm outline-none focus-visible:outline-none' />
+                    {searchIsopen && <button type="submit" aria-label="Submit search" className="text-muted-foreground hover:text-primary"><Search size={16} /></button>}
+                </form>
                 <button
                     type="button"
                     aria-label={searchIsopen ? "Close search" : "Open search"}
@@ -77,7 +55,7 @@ export default function NavbarRightSide() {
             </div>
             <ThemeToggle />
             {/* profile section  */}
-            {!user ?
+            {!isLoading && !user ?
                 (
                     <div ref={profileRef} className='flex items-center '>
                         <Link href={"/login"} className=' hover:scale-105 hover:text-primary transition-all duration-300 flex items-center gap-2 border-primary border-2 rounded-lg px-2 py-1 text-sm font-semibold'>
@@ -85,10 +63,10 @@ export default function NavbarRightSide() {
                         </Link>
 
                     </div>
-                ) : (
+                ) : user ? (
                     <div>
                         <div ref={profileRef} className='flex items-center '>
-                            <button onClick={() => setProfileIsopen((open) => !open)} className=' hover:scale-105 transition-all duration-300'>
+                            <button type="button" aria-label="Open account menu" aria-expanded={profileIsopen} onClick={() => setProfileIsopen((open) => !open)} className='rounded-full transition hover:scale-105'>
                                 <Image alt='default user image' width={35} height={35} src={'/defaultUsersvg.svg'} />
                             </button>
                             {profileIsopen && (
@@ -97,27 +75,20 @@ export default function NavbarRightSide() {
                                     <div className='flex px-5 py-4 gap-3'>
                                         <Image alt='default user image' width={40} height={40} src={'/defaultUsersvg.svg'} />
                                         <div>
-                                            <p className='font-semibold'>RefreshReader108</p>
+                                            <p className='font-semibold'>Your account</p>
                                             <p className='text-sm opacity-70'>{user ? user.email : "Refresh user"}</p>
                                         </div>
                                     </div>
                                     <div className="mx-4 my-1 h-px  bg-primary text-foreground" />
-                                    <div className=' flex flex-col gap-3 '>
-                                        <NavLink href="" icon={CircleUser} >Edit profile </NavLink>
-                                        <NavLink href="" icon={Settings}>Settings </NavLink>
-                                        <NavLink href="" icon={BookBookmark}>Bookmarks </NavLink>
-                                        <NavLink href="" icon={RotateCcwClock}>History </NavLink>
-                                    </div>
-                                    <div className="mx-4 my-1 h-px mt-5 bg-primary text-foreground" />
-                                    <button onClick={handleLogout} className=' mb-1 flex gap-3 text-sm items-center w-full px-5 py-2 mt-2 rounded-sm hover:border-destructive hover:text-destructive hover:bg-destructive/5'>
+                                    <div className="mx-4 my-1 h-px bg-border" />
+                                    <button type="button" onClick={handleLogout} className='mb-1 flex w-full items-center gap-3 rounded-lg px-4 py-2 text-sm transition hover:bg-destructive/10 hover:text-destructive'>
                                         <LogOut size={21} /> Sign out
                                     </button>
                                 </div>
                             )}
                         </div>
                     </div>
-                )
-            }
+                ) : <div aria-label="Loading account" className="size-9 animate-pulse rounded-full bg-muted" />}
         </div >
     )
 }

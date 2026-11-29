@@ -8,6 +8,9 @@ export interface Comic {
   views: number;
   created_at: string;
   updated_at: string;
+  rating_average: number;
+  rating_count: number;
+  rating_is_sample: boolean;
 }
 
 export interface ComicPage {
@@ -15,4 +18,8 @@ export interface ComicPage {
   total: number;
   page: number;
   limit: number;
+}
+
+export interface ComicDetail extends Comic {
+  chapters: Array<{ id: number; chapter_number: number; title: string | null; created_at: string }>;
 }

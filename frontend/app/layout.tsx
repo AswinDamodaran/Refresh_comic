@@ -5,7 +5,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/theme-provider";
 import { AuthProvider } from "@/context/AuthContext";
-import toast, { Toaster } from 'react-hot-toast';
+import { Toaster } from 'react-hot-toast';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,8 +18,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Your App Name",
-  description: "Your app description",
+  title: { default: "Panel — Stories worth staying up for", template: "%s | Panel" },
+  description: "Discover your next favorite comic. Browse, read, and rate stories on Panel.",
 };
 
 export default function RootLayout({
@@ -41,7 +41,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <main className="flex-1">
-            <Toaster />
+            <Toaster position="top-right" toastOptions={{ duration: 3500 }} />
             <AuthProvider>
               {children}
             </AuthProvider>
