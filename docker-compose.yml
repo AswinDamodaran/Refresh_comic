@@ -21,6 +21,6 @@ services:
       - /app/node_modules
       - /app/.next
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000
+      API_PROXY_TARGET: http://backend:8000
     depends_on:
       - backend

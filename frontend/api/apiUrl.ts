@@ -13,7 +13,7 @@ const usableConfiguredUrl =
 
 export const API_URL = (
   usableConfiguredUrl ||
-  (process.env.NODE_ENV === "development" ? "http://localhost:8000" : "")
+  ""
 ).replace(/\/+$/, "");
 
 export function apiPath(path: string): string {
