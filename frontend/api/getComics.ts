@@ -1,14 +1,5 @@
 import type { ComicPage } from "@/types/comic";
-
-function getBaseUrl(): string {
-  const url = process.env.BASE_URL || process.env.NEXT_PUBLIC_API_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "") || (process.env.NODE_ENV === "development" ? "http://localhost:8000" : "");
-
-  if (!url) {
-    throw new Error("Backend URL is not defined");
-  }
-
-  return url.replace(/\/+$/, "");
-}
+import { backendUrl } from "./backendUrl";
 
 export interface GetComicsOptions {
   sort?: "latest" | "popular";
@@ -24,7 +15,7 @@ export default async function getComics(
   const { sort = "latest", genre, search, limit = 20, page = 1 } = options;
   const safeLimit = Number.isFinite(limit) ? Math.min(100, Math.max(1, Math.floor(limit))) : 20;
   const safePage = Number.isFinite(page) ? Math.max(1, Math.floor(page)) : 1;
-  const baseUrl = getBaseUrl();
+  const baseUrl = backendUrl;
 
   const params = new URLSearchParams();
 

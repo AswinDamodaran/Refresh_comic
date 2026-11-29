@@ -1,10 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "backend": {
-      "root": "backend",
-      "framework": "fastapi"
-    },
     "frontend": {
       "root": "frontend",
       "framework": "nextjs"
@@ -12,10 +8,8 @@
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "backend"
-      }
+      "source": "/api/:path*",
+      "destination": "https://refresh-comic-1.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
