@@ -10,6 +10,7 @@ interface ComicSectionProps {
   currentPage?: number;
   hasNextPage?: boolean;
   paginationPath?: string;
+  emptyMessage?: string;
 }
 
 export default function ComicSection({
@@ -18,6 +19,7 @@ export default function ComicSection({
   currentPage,
   hasNextPage,
   paginationPath = '/',
+  emptyMessage = 'We couldn’t load the library right now. Please refresh in a moment.',
 }: ComicSectionProps) {
   return (
     <section className="px-2 py-8 md:px-5 md:py-12">
@@ -32,7 +34,7 @@ export default function ComicSection({
             <Card key={comic.id} comic={comic} />
           ))}
         </div>
-        {comics.length === 0 && <div className="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-16 text-center"><h3 className="text-lg font-semibold">Comics are taking a break</h3><p className="mt-2 text-sm text-muted-foreground">We couldn’t load the library right now. Please refresh in a moment.</p></div>}
+        {comics.length === 0 && <div className="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-16 text-center"><h3 className="text-lg font-semibold">{emptyMessage}</h3></div>}
 
         {currentPage !== undefined && hasNextPage !== undefined && (
           <div className="flex justify-center items-center py-2">

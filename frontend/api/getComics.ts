@@ -2,7 +2,7 @@ import type { ComicPage } from "@/types/comic";
 import { backendUrl } from "./backendUrl";
 
 export interface GetComicsOptions {
-  sort?: "latest" | "popular";
+  sort?: "latest" | "popular" | "title";
   genre?: string;
   search?: string;
   limit?: number;

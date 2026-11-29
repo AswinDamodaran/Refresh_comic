@@ -64,9 +64,21 @@ def get_all_comics(db: Session = Depends(get_db)):
     return [comic_out(*row) for row in rows]
 
 
+@app.get("/api/genres", response_model=list[str])
+def get_genres(db: Session = Depends(get_db)):
+    genre_rows = db.query(models.Comic.genre).filter(models.Comic.genre.isnot(None)).distinct().all()
+    genres = {
+        genre.strip()
+        for (genre_list,) in genre_rows
+        for genre in (genre_list or "").split(",")
+        if genre.strip()
+    }
+    return sorted(genres, key=str.casefold)
+
+
 @app.get("/api/comics", response_model=schemas.ComicPageOut)
 def get_comics(
-    sort: Optional[str] = Query("latest", description="Sorting criteria: 'latest' or 'popular'"),
+    sort: Optional[str] = Query("latest", description="Sort by latest, popular, or title"),
     page: int = Query(1, ge=1),
     genre: Optional[str] = Query(None, description="Filter by genre"),
     search: Optional[str] = Query(None, min_length=1, max_length=100, description="Search comic titles and descriptions"),
@@ -81,6 +93,8 @@ def get_comics(
         query = query.filter(or_(models.Comic.title.ilike(term), models.Comic.description.ilike(term), models.Comic.genre.ilike(term)))
     if sort == "popular":
         query = query.order_by(models.Comic.views.desc(), models.Comic.id.desc())
+    elif sort == "title":
+        query = query.order_by(models.Comic.title.asc(), models.Comic.id.asc())
     else:
         query = query.order_by(models.Comic.updated_at.desc(), models.Comic.id.desc())
 
